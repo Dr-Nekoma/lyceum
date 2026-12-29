@@ -55,7 +55,7 @@
                 gnugrep
                 openssl
               ]
-              ++ lib.optionals stdenv.isLinux [
+              ++ lib.optionals stdenv.hostPlatform.isLinux [
                 liburing
               ]
             );
@@ -205,12 +205,12 @@
             effective_io_concurrency = 16;
             maintenance_io_concurrency = 16;
           }
-          // lib.optionalAttrs pkgs.stdenv.isLinux {
+          // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
             # Async IO, io_uring or workers
             # For io_uring method (Linux only, requires liburing)
             io_method = "io_uring";
           }
-          // lib.optionalAttrs pkgs.stdenv.isDarwin {
+          // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
             # in case "io_uring" is not available
             io_method = "worker";
             # For systems with many CPU cores and high I/O latency

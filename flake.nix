@@ -65,7 +65,7 @@
           _module.args.lyceum = {
             app_name = builtins.elemAt m 0;
             app_version = builtins.elemAt m 1;
-            erlangVersion = pkgs.erlang;
+            erlangVersion = pkgs.beamPackages.erlang;
             zigVersion = pkgs.zig_0_15;
           };
 
@@ -77,7 +77,7 @@
           # nix develop .#ci
           devShells.ci = pkgs.mkShell {
             buildInputs = with pkgs; [
-              erlang
+              beamPackages.erlang
               just
               rebar3
               rsync
@@ -96,7 +96,7 @@
             ];
 
             env = {
-              LOCALE_ARCHIVE = lib.optionalString pkgs.stdenv.isLinux "${pkgs.glibcLocales}/lib/locale/locale-archive";
+              LOCALE_ARCHIVE = lib.optionalString pkgs.stdenv.hostPlatform.isLinux "${pkgs.glibcLocales}/lib/locale/locale-archive";
               LANG = "en_US.UTF-8";
               PRE_COMMIT_ALLOW_NO_CONFIG = 1;
             };
