@@ -53,16 +53,14 @@
       ];
 
       platformPkgs =
-        lib.optionals pkgs.stdenv.isLinux linuxPkgs
-        ++ lib.optionals pkgs.stdenv.isDarwin darwinPkgs;
+        lib.optionals pkgs.stdenv.hostPlatform.isLinux linuxPkgs
+        ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin darwinPkgs;
 
       # Strip .nix files so edits to this module don't invalidate the
       # client build cache.
       src = lib.cleanSourceWith {
         src = ./.;
-        filter =
-          name: type:
-          (lib.cleanSourceFilter name type) && !(lib.hasSuffix ".nix" (baseNameOf name));
+        filter = name: type: (lib.cleanSourceFilter name type) && !(lib.hasSuffix ".nix" (baseNameOf name));
       };
     in
     {
